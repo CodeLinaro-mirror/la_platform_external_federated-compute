@@ -79,6 +79,7 @@ cc_library {
         type: "lite",
         export_proto_headers: true,
         canonical_path_from_root: false,
+        local_include_dirs: ["."],
         include_dirs: [
             "external/protobuf/src",
             "external/tensorflow",
