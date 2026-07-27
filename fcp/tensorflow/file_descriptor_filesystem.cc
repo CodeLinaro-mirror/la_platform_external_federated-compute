@@ -116,8 +116,7 @@ class FdWritableFile : public WritableFile {
       size_t chunk_size = std::min<size_t>(write_len, kMaxWriteChunkSize);
       ssize_t wrote = write(fd_, data, chunk_size);
       if (wrote < 0) {
-        return Status(tensorflow::error::Code::UNKNOWN,
-                      absl::StrCat("Failed to write: ", errno));
+        return errors::Unknown("Failed to write: ", errno);
       }
       data = static_cast<const uint8_t*>(data) + wrote;
       write_len -= wrote;
@@ -208,7 +207,7 @@ Status FileDescriptorFileSystem::NewReadOnlyMemoryRegionFromFile(
   return errors::Unimplemented("Not implemented by the fd filesystem");
 }
 
-Status FileDescriptorFileSystem::FileExists(const string& fname) {
+Status FileDescriptorFileSystem::FileExists(absl::string_view fname) {
   return errors::Unimplemented("Not implemented by the fd filesystem");
 }
 

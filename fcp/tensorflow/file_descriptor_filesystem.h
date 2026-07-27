@@ -20,6 +20,7 @@
 #include <memory>
 #include <vector>
 
+#include "absl/strings/string_view.h"
 #include "tensorflow/core/platform/file_system.h"
 
 namespace tensorflow {
@@ -62,7 +63,7 @@ class FileDescriptorFileSystem : public tensorflow::FileSystem {
       const std::string& filename,
       std::unique_ptr<ReadOnlyMemoryRegion>* result) override;
 
-  tensorflow::Status FileExists(const std::string& fname) override;
+  tensorflow::Status FileExists(absl::string_view fname) override;
 
   // The fd filesystem is non-hierarchical; this always returns UNIMPLEMENTED
   tensorflow::Status GetChildren(const std::string& dir,
