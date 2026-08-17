@@ -130,7 +130,7 @@ TEST_F(FileDescriptorFileSystemTest,
   char scratch[kFileContentLen];
   auto status = file->Read(0, kFileContentLen + 2, &content, scratch);
   EXPECT_EQ(status.code(), error::OUT_OF_RANGE);
-  EXPECT_EQ(status.error_message(),
+  EXPECT_EQ(status.message(),
             "Read fewer bytes than requested. Total read bytes 8");
 }
 

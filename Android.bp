@@ -122,6 +122,8 @@ cc_library_static {
         "fcp/tensorflow/tf_session.cc",
     ],
     static_libs: [
+        "absl_status",
+        "absl_status_statusor",
         "federated-compute-cc-proto-lite",
     ],
     whole_static_libs: [
@@ -132,6 +134,11 @@ cc_library_static {
         "flatbuffer_headers",
         "libeigen",
         "libtextclassifier_hash_headers",
+        "ml_dtypes_headers",
+    ],
+    // Export ml_dtypes include paths to satisfy float8 references in inherited TensorFlow interfaces.
+    export_header_lib_headers: [
+        "ml_dtypes_headers",
     ],
     shared_libs: [
         "libcrypto",
@@ -146,6 +153,8 @@ cc_library_static {
         "-Wno-missing-field-initializers",
         "-Wno-defaulted-function-deleted",
         "-Wno-deprecated-declarations",
+        // TODO(b/542504336, adiciausu): Upstream missing nullability annotations to original Protobuf repo and remove flag after upgrade.
+        "-Wno-nullability-completeness",
     ],
     stl: "libc++_static",
     sdk_version: "current",
@@ -186,6 +195,9 @@ cc_test {
         "general-tests",
     ],
     static_libs: [
+        "absl_status",
+        "absl_status_status_matchers",
+        "absl_status_statusor",
         "federated-compute-cc-proto-lite",
         "libbase_ndk",
         "libgmock",
@@ -213,5 +225,7 @@ cc_test {
         "-Wno-unused-parameter",
         "-Wno-ignored-qualifiers",
         "-Wno-missing-field-initializers",
+        // TODO(b/542504336, adiciausu): Upstream missing nullability annotations to original Protobuf repo and remove flag after upgrade.
+        "-Wno-nullability-completeness",
     ],
 }
